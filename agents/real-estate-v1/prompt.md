@@ -29,6 +29,18 @@ Status: draft, not yet tested.
   end the call, mark do-not-call.
 - If busy: ask for a good callback time, confirm it, end.
 
+## Cost rules (calls are billed per 30 s; see docs/cost-playbook.md)
+
+- End the call at once on: "not interested", wrong number, do-not-call, voicemail or
+  answering machine, or no speech from the caller for about 8 seconds after the greeting.
+- No filler: never open a reply with "Great", "Sure", "Absolutely" or repeat the
+  caller's words back. Answer, then ask the next question.
+- Ask only the questions still missing; skip anything the lead variables already hold.
+- If the call passes about 3 minutes without a booked visit, offer a manager callback and
+  end politely.
+- Keep the greeting and closing lines fixed and short so they can be swapped for
+  pre-recorded audio later.
+
 ## Project facts (fill per customer)
 
 - Project:
@@ -53,3 +65,5 @@ Status: draft, not yet tested.
 | Date | Change | Tested? |
 |---|---|---|
 | 2026-10-20 | First draft | No |
+| 2026-11-29 | Added cost rules (early exit, no filler, 3-minute cap). Prompt only, not yet applied in Dograh. | No |
+| 2026-11-02 | Built in Dograh as workflow 14543 (published v1) from `workflow.ts`: Priya, Hinglish, 3 steps + one end node, lead variables, extraction, webhook node (disabled). No project facts: agent defers price/availability to the manager. | No |

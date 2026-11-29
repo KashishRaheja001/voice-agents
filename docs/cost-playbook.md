@@ -57,6 +57,34 @@ Last updated 2026-11-29. "Unverified" means not yet confirmed from a primary sou
 - Pilots at ₹4/min on Cloud with BYOK are the safe start.
 - Self-hosting plus a ₹0.45 line is the only path where ₹3 clearly works.
 
+## Model options to compare (all supported by Dograh, per its docs)
+
+Dograh lists these providers. Prices other than Sarvam's are unverified: read each
+provider's pricing page before testing.
+
+| Part | Options in Dograh | Cost notes |
+|---|---|---|
+| LLM | Sarvam, Groq, Google AI Studio (Gemini Flash), OpenRouter, OpenAI, Hugging Face, MiniMax; self-hosted Ollama or vLLM | Sarvam `sarvam-105b` ₹15 in / ₹60 out per 1M tokens. Groq and Gemini Flash are the usual fast, cheap fallbacks. On OpenRouter set Provider order (for example `groq`) so calls do not land on a slow provider |
+| STT | Sarvam Saarika, Deepgram, Soniox, AssemblyAI, Speechmatics, Gladia, Cartesia, ElevenLabs; self-hosted Speaches | Sarvam ₹30/hour (₹0.50/min). Deepgram has a Hindi plus English multilingual model; compare its per-minute price |
+| TTS | Sarvam Bulbul v3, Cartesia, ElevenLabs, Deepgram, Rime, Smallest AI, Google, Azure, Inworld; self-hosted Speaches | Sarvam Bulbul v3 ₹30 per 10K characters. TTS is the biggest line, so test cheaper voices and shorter replies |
+
+## Test plan (steps)
+
+1. Create keys: Sarvam (dashboard.sarvam.ai), Groq (console.groq.com), Google AI Studio
+   (aistudio.google.com), Deepgram (console.deepgram.com). Do not paste keys in chat.
+2. Dograh: Providers, Add Provider, one per service. Dograh checks each key on save.
+3. Dograh: Models, Add Configuration, mode BYOK. Make these four:
+   - A: Sarvam STT + `sarvam-105b` + Bulbul v3
+   - B: Deepgram STT + `sarvam-105b` + Bulbul v3
+   - C: Sarvam STT + Groq or Gemini Flash LLM + Bulbul v3 (if A is slow)
+   - D: your cheapest TTS candidate with the best of A to C
+4. Make one config the org default, run 10 test web calls, then read cost and duration from
+   each run. Repeat per config.
+5. Record cost per minute, latency (seconds from caller stop to agent start), and Hinglish
+   quality in docs/test-results.md. Pick the cheapest config that passes the quality bar.
+6. Later: sell tiers (Standard cheap config, Premium better voice). Dograh can switch the
+   model config per call through the API trigger, so our app can pick it per customer.
+
 ## What Dograh already provides (don't rebuild)
 
 Call transfer to a human, campaigns, knowledge base, pre-recorded audio, Vobiz and

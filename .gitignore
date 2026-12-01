@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+.mcp.json
+
 
 # Lead / contact data — never commit
 data/*

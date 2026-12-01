@@ -103,3 +103,44 @@ For each customer:
   setup error; leads already called, in progress or do-not-call are skipped.
 - **Site Visits page:** every lead the agent booked, with the slot, budget, area and a
   tap-to-call link.
+
+## Two workspace types and the callback form (added 2026-12-01)
+
+Run `apps/web/supabase/004_workspace_kind.sql` in Supabase first. Until it is run, the app
+behaves exactly as before (every workspace is real estate, Settings shows a note).
+
+**Workspace type** (Settings, owner only):
+
+| Type | Agent | Booked outcome | Lead status | Page |
+|---|---|---|---|---|
+| Real estate | `real-estate-v1` (Priya) | site visit | Site Visit | Site Visits |
+| Agency | `agency-sales-v1` | 20-minute meeting | Meeting | Meetings |
+
+The type only changes wording and the booked status. Calling, cost limits, calling hours,
+do-not-call, retries and the webhook are shared. All call starts go through
+`src/lib/start-call.ts`, which applies `src/lib/call-guards.ts`.
+
+**Extra `initial_context` variables** (sent on every call): `workspace_kind`,
+`lead_company`, `service`, `problem`, and `project_facts` (real estate only: the
+workspace's five newest Properties as plain text, for the agent to quote).
+
+**Extra webhook fields** (agency agent): `service`, `company`, `problem`, `meeting_slot`.
+`meeting_slot` is stored as the booked slot, same as `visit_slot`.
+
+**Demo workspace** (real estate): tick "Demo workspace" in Settings. The dashboard then
+shows **Reset demo data**, which deletes every lead and call in that workspace and reloads
+the fictional samples from `src/lib/demo-data.ts`. Sample phone numbers start with 0 so the
+app can never dial them. To demo a call, add a lead with the visitor's own number, with
+their consent, then click Call.
+
+**Callback form** (agency workspace): set a Form Address and tick "Accept callback requests"
+in Settings. The public page is `/callback/<address>`. Link to it from the agency website.
+- Needs a consent tick, a valid Indian mobile number, and an empty hidden spam-trap field.
+- Limits: 3 submissions per visitor per hour, 1 per phone number per day, 30 per workspace
+  per day. A repeated number or a do-not-call number gets the normal success message and no
+  call, so the form cannot be used to probe numbers.
+- Inside 9am-9pm IST the lead is called at once. Outside, a daily job (`vercel.json`, 10:00 IST)
+  calls it: `GET /api/cron/callbacks` with `Authorization: Bearer <CRON_SECRET>`.
+- Env: `CRON_SECRET`, `CALLBACK_IP_SALT` (see `.env.example`). Vercel's project root must be
+  `apps/web` for `vercel.json` to apply.
+- Not built: OTP check on the phone number. Add it if spam appears.

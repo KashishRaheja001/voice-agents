@@ -2,9 +2,10 @@ import { requireOrg } from "@/lib/auth";
 import Link from "next/link";
 import { format } from "date-fns";
 import { pricePerMin, startOfMonthIst, totalBillableMinutes } from "@/lib/billing";
+import ResetDemoButton from "./ResetDemoButton";
 
 export default async function DashboardPage() {
-  const { supabase } = await requireOrg();
+  const { supabase, org, role } = await requireOrg();
   // Fetch stats from Supabase
   const { count: totalCalls } = await supabase.from("calls").select("*", { count: "exact", head: true });
   
@@ -76,6 +77,11 @@ export default async function DashboardPage() {
         <p className="text-on-surface-muted text-lg max-w-2xl font-serif leading-relaxed">
           Monitor your AI voice agent&apos;s real-time performance. High-level metrics to track conversions and call volume at a glance.
         </p>
+        {org.is_demo && org.kind === "real_estate" && role === "owner" && (
+          <div className="mt-6">
+            <ResetDemoButton />
+          </div>
+        )}
       </div>
 
       {/* KPI Metrics */}

@@ -15,11 +15,16 @@ export default async function SettingsPage() {
 
       <SettingsForm
         canEdit={role === "owner"}
+        migrated={org.migrated}
         defaults={{
           name: org.name,
           agent_name: org.agent_name,
           language: org.language,
           dograh_trigger_uuid: org.dograh_trigger_uuid ?? "",
+          kind: org.kind,
+          is_demo: org.is_demo,
+          callback_slug: org.callback_slug ?? "",
+          callback_enabled: org.callback_enabled,
         }}
       />
     </div>

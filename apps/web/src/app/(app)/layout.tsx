@@ -1,19 +1,20 @@
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import { requireOrg } from "@/lib/auth";
+import { labelsFor } from "@/lib/labels";
 import { logout } from "@/app/actions/authActions";
-
-const NAV = [
-  { href: "/dashboard", label: "Dashboard", className: "text-on-surface" },
-  { href: "/leads", label: "Leads", className: "text-on-surface" },
-  { href: "/leads/interested", label: "Hot Leads", className: "text-red-700 font-bold" },
-  { href: "/visits", label: "Site Visits", className: "text-on-surface" },
-  { href: "/properties", label: "Properties", className: "text-on-surface" },
-  { href: "/settings", label: "Settings", className: "text-on-surface" },
-];
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const { org } = await requireOrg();
+  const labels = labelsFor(org.kind);
+  const NAV = [
+    { href: "/dashboard", label: "Dashboard", className: "text-on-surface" },
+    { href: "/leads", label: "Leads", className: "text-on-surface" },
+    { href: "/leads/interested", label: "Hot Leads", className: "text-red-700 font-bold" },
+    { href: "/visits", label: labels.bookedNav, className: "text-on-surface" },
+    ...(labels.showProperties ? [{ href: "/properties", label: "Properties", className: "text-on-surface" }] : []),
+    { href: "/settings", label: "Settings", className: "text-on-surface" },
+  ];
 
   return (
     <>

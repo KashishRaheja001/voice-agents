@@ -1,4 +1,5 @@
 // Maps what the agent gathered on a call to a lead status. Pure function, no I/O.
+import { labelsFor, type WorkspaceKind } from "@/lib/labels";
 
 export type Classification = { status: string; interest_level: string };
 
@@ -7,12 +8,14 @@ export const NO_ANSWER_MAX_SECONDS = 8;
 
 export function classify(
   interest: string | null,
-  visitSlot: string | null,
+  bookedSlot: string | null,
   doNotCall: boolean,
-  durationSeconds: number | null = null
+  durationSeconds: number | null = null,
+  kind: WorkspaceKind = "real_estate"
 ): Classification {
   if (doNotCall) return { status: "Not Interested", interest_level: "Low" };
-  if (visitSlot) return { status: "Site Visit", interest_level: "High" };
+  // A booked slot is the main outcome: a site visit (real estate) or a meeting (agency).
+  if (bookedSlot) return { status: labelsFor(kind).bookedStatus, interest_level: "High" };
 
   const i = (interest ?? "").toLowerCase();
   if (/\b(not|uninterested|no|nahi|nahin)\b/.test(i)) return { status: "Not Interested", interest_level: "Low" };

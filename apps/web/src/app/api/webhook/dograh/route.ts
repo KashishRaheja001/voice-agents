@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { cleanValue, hasValidWebhookSecret } from "@/lib/dograh";
 import { classify } from "@/lib/classify";
+import { normalizeKind } from "@/lib/labels";
 import { nextCallAt } from "@/lib/retry";
 
 // Receives the Dograh webhook node POST after each call. The payload template to
@@ -41,12 +42,18 @@ export async function POST(req: Request) {
   const { data: lead } = await admin.from("leads").select("id, org_id").eq("id", leadId).maybeSingle();
   if (!lead) return NextResponse.json({ error: "Unknown lead" }, { status: 404 });
 
+  // The workspace type decides the booked status ("Site Visit" or "Meeting"). `kind`
+  // exists only after migration 004, so a failed lookup means real estate.
+  const { data: orgRow } = await admin.from("organizations").select("kind").eq("id", lead.org_id).maybeSingle();
+  const kind = normalizeKind((orgRow as { kind?: string } | null)?.kind);
+
   const interest = cleanValue(payload.interest);
-  const visitSlot = cleanValue(payload.visit_slot);
+  // The agency agent sends meeting_slot; real estate sends visit_slot. Stored the same way.
+  const visitSlot = cleanValue(payload.visit_slot) ?? cleanValue(payload.meeting_slot);
   const doNotCall = truthy(cleanValue(payload.do_not_call));
   const duration = Number.parseInt(cleanValue(payload.duration) ?? "", 10);
   const durationSeconds = Number.isFinite(duration) ? duration : null;
-  const classification = classify(interest, visitSlot, doNotCall, durationSeconds);
+  const classification = classify(interest, visitSlot, doNotCall, durationSeconds, kind);
   const transcript = (await fetchTranscript(cleanValue(payload.transcript_url))) ?? cleanValue(payload.transcript);
 
   const extracted = {
@@ -57,6 +64,9 @@ export async function POST(req: Request) {
     timeline: cleanValue(payload.timeline),
     purpose: cleanValue(payload.purpose),
     visit_slot: visitSlot,
+    service: cleanValue(payload.service),
+    company: cleanValue(payload.company),
+    problem: cleanValue(payload.problem),
     do_not_call: doNotCall,
   };
 
@@ -92,6 +102,13 @@ export async function POST(req: Request) {
   if (extracted.location) leadUpdate.preferred_location = extracted.location;
   if (extracted.timeline) leadUpdate.timeline = extracted.timeline;
   if (extracted.purpose) leadUpdate.purpose = extracted.purpose;
+  // Agency fields live in columns that exist only after migration 004, so write them
+  // only for agency workspaces (which require that migration anyway).
+  if (kind === "agency") {
+    if (extracted.company) leadUpdate.company = extracted.company;
+    if (extracted.service) leadUpdate.service = extracted.service;
+    if (extracted.problem) leadUpdate.problem = extracted.problem;
+  }
 
   // Suggest when to retry. next_call_at exists only after supabase/003_retry_scheduling.sql,
   // so fall back to a plain update if the column is missing (Postgres error 42703).

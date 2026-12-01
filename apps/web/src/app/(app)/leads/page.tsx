@@ -1,11 +1,12 @@
 import { requireOrg } from "@/lib/auth";
+import { statusesFor } from "@/lib/labels";
 import LeadsTable from "./LeadsTable";
 import ImportLeads from "./ImportLeads";
 
 export const revalidate = 0; // Disable cache for this page since it's dynamic
 
 export default async function LeadsPage() {
-  const { supabase } = await requireOrg();
+  const { supabase, org } = await requireOrg();
   const { data: leads, error } = await supabase
     .from("leads")
     .select(`
@@ -39,7 +40,7 @@ export default async function LeadsPage() {
         <ImportLeads />
       </div>
 
-      <LeadsTable initialLeads={leads || []} />
+      <LeadsTable initialLeads={leads || []} statuses={statusesFor(org.kind)} />
     </div>
   );
 }

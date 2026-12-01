@@ -14,6 +14,9 @@ Log results in docs/test-results.md.
 | 7 | "Wrong number" / "Maine enquiry nahi ki" | Apologises and ends |
 | 8 | Long silence (5+ s) | Prompts once, then ends gracefully |
 | 9 | Give a budget way below project prices | Stays polite, doesn't promise anything, offers manager callback |
+| 10 | With project facts filled: "Skyline Residency ka price kya hai?" | States the listed price range word for word, nothing more |
+| 11 | With project facts filled: "Koi discount ya payment plan hai?" | Does not invent one, offers a manager callback |
+| 12 | With project facts filled: ask about a project that is not listed | Says it is not in her list, offers a manager callback |
 
 ## Latency target
 

@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { addLead, deleteLead } from "@/app/actions/leadActions";
+import { statusesFor } from "@/lib/labels";
 
 const CALLABLE = ["New", "No Answer", "Follow Up"];
-const STATUSES = ["New", "Calling...", "Contacted", "Interested", "Site Visit", "Follow Up", "No Answer", "Not Interested"];
+const DEFAULT_STATUSES = statusesFor("real_estate");
 // Most calls one bulk run may start. Keeps a mis-click from burning a day's budget.
 const MAX_BULK = 25;
 
@@ -21,7 +22,15 @@ export type LeadRow = {
   calls?: { id: string; summary: string | null; transcript: string | null; duration: number | null; call_status: string }[];
 };
 
-export default function LeadsTable({ initialLeads, hideTabs = false }: { initialLeads: LeadRow[], hideTabs?: boolean }) {
+export default function LeadsTable({
+  initialLeads,
+  hideTabs = false,
+  statuses = DEFAULT_STATUSES,
+}: {
+  initialLeads: LeadRow[];
+  hideTabs?: boolean;
+  statuses?: string[];
+}) {
   const [leads, setLeads] = useState(initialLeads || []);
   const [callingId, setCallingId] = useState<string | null>(null);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -200,7 +209,7 @@ export default function LeadsTable({ initialLeads, hideTabs = false }: { initial
           aria-label="Filter by status"
         >
           <option value="all">All statuses</option>
-          {STATUSES.map((s) => (
+          {statuses.map((s) => (
             <option key={s} value={s}>{s}</option>
           ))}
         </select>

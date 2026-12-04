@@ -52,6 +52,19 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* 121Labs public site: near-black and warm paper, Inter Tight / Instrument Sans /
+     JetBrains Mono, taken from 121labs.in. Used only under .cx. */
+  --color-ink: #050608;
+  --color-paper: #f4f3ef;
+  --color-mist: #e8e9e5;
+  --color-ash: #c9cbc6;
+  --color-graphite: #5a5c58;
+  --color-signal: #2fbf7f;
+  --color-panel: #0d0f13;
+  --font-display: var(--font-inter-tight);
+  --font-body: var(--font-instrument);
+  --font-label: var(--font-jetbrains);
 }
 
 :root {
@@ -141,3 +154,65 @@
     @apply font-sans;
   }
 }
+/* ---- 121Labs public site ---- */
+.cx a:focus-visible,
+.cx button:focus-visible,
+.cx summary:focus-visible,
+.cx input:focus-visible,
+.cx select:focus-visible,
+.cx textarea:focus-visible {
+  outline: 2px solid #050608;
+  outline-offset: 3px;
+}
+.cx .cx-dark a:focus-visible,
+.cx .cx-dark button:focus-visible,
+.cx .cx-dark summary:focus-visible,
+.cx .cx-dark input:focus-visible,
+.cx .cx-dark select:focus-visible,
+.cx .cx-dark textarea:focus-visible {
+  outline-color: #f4f3ef;
+}
+
+/* Display type: Inter Tight, regular weight, tight tracking (as on 121labs.in). */
+.cx-display {
+  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.96;
+}
+/* Small mono labels. */
+.cx-label {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.cx-deva {
+  font-family: var(--font-instrument), var(--font-deva), sans-serif;
+}
+
+/* Faint diagonal streaks behind the hero, like the 121labs.in hero. */
+.cx-streaks {
+  background-image:
+    radial-gradient(60% 55% at 72% 45%, rgba(244, 243, 239, 0.1), transparent 70%),
+    repeating-linear-gradient(115deg, transparent 0 140px, rgba(244, 243, 239, 0.045) 140px 141px);
+}
+
+/* One entrance: the sample call types itself out, then its result appears. */
+@keyframes cx-reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.cx-reveal {
+  opacity: 0;
+  animation: cx-reveal 0.45s ease-out forwards;
+  animation-delay: var(--d, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-reveal { opacity: 1; animation: none; }
+}
+
+.cx details > summary { list-style: none; }
+.cx details > summary::-webkit-details-marker { display: none; }
+.cx details[open] > summary .cx-plus { transform: rotate(45deg); }

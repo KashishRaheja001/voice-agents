@@ -144,3 +144,19 @@ in Settings. The public page is `/callback/<address>`. Link to it from the agenc
 - Env: `CRON_SECRET`, `CALLBACK_IP_SALT` (see `.env.example`). Vercel's project root must be
   `apps/web` for `vercel.json` to apply.
 - Not built: OTP check on the phone number. Add it if spam appears.
+
+## Public home page (added 2026-12-04)
+
+`/` is the 121Labs Voice site (styled after 121labs.in: near-black and paper, Inter Tight, Instrument Sans, JetBrains Mono); the EstateFlow real estate page moved to `/real-estate`.
+Content is in `src/app/(marketing)/page.tsx`. Pricing is deliberately not shown (packages
+only); every name and number in the sample call and sample dashboard is made up and says so.
+
+Env (all optional, see `.env.example`):
+- `DEMO_CALLBACK_SLUG`: slug of our own agency workspace's callback form. When that workspace
+  has "Accept callback requests" on, the page shows "Get a call from our AI" and the form
+  (same public endpoint and abuse protections as `/callback/<slug>`). Otherwise the page shows
+  "Talk to us" with the contact options and promises no call.
+- `CONTACT_WHATSAPP` (digits with country code) and `CONTACT_BOOKING_URL` (https only) add a
+  WhatsApp link and a booking link. Nothing is shown until they are set.
+
+The page re-checks the demo form every 5 minutes (`revalidate = 300`).

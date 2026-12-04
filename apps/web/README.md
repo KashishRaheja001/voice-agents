@@ -14,12 +14,14 @@ Stack: Next.js 16 (App Router), React 19, Tailwind 4, Supabase (Postgres + Auth)
 
 ## Structure
 
-- `src/app/(marketing)`: public home page
+- `src/app/(marketing)`: public site. `/` is the 121Labs home page (dark, styled like 121labs.in,
+  styled under `.cx` in `globals.css`); `/real-estate` is the EstateFlow product page
+- `src/components/marketing`: header, footer, sample call and sample dashboard for the home page
 - `src/app/(auth)`: login and signup (signup also creates the workspace)
 - `src/app/(app)`: dashboard, leads, properties, settings (login required)
 - `src/app/api`: `call` (start a call), `webhook/dograh` (call results), `properties/search` (agent tool)
 - `src/proxy.ts`: session refresh and route protection (Next 16 "proxy", formerly middleware)
-- `src/lib/brand.ts`: product name and tagline, change here to rebrand
+- `src/lib/brand.ts`: `AGENCY` (121Labs Voice, the home page) and `BRAND` (EstateFlow, the product). Change here to rebrand
 
 Rebranding: edit `src/lib/brand.ts` and the color tokens in `src/app/globals.css`.
 

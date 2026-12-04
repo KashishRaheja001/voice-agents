@@ -67,4 +67,5 @@ Status: draft, not yet tested.
 | 2026-10-20 | First draft | No |
 | 2026-11-29 | Added cost rules (early exit, no filler, 3-minute cap). Prompt only, not yet applied in Dograh. | No |
 | 2026-12-01 | Prompt now has a `{{project_facts}}` block, filled by the web app from the workspace's Properties (max 5). Agent may quote those facts only; anything else goes to the manager. Edited in `workflow.ts` only, not yet applied in Dograh. | No |
+| 2026-12-04 | Saved to Dograh as a draft (workflow 14543, draft v3, not published): project facts, cost rules (early exit on voicemail and silence, no filler, ask only what is missing) and the new webhook path `/real-estate/api/webhook/dograh` (webhook node still disabled). The 3-minute cap is NOT in the prompt: the model cannot see elapsed time, so set a maximum call duration in Dograh if it has one (unverified). Not yet tested against test-cases.md. | No |
 | 2026-11-02 | Built in Dograh as workflow 14543 (published v1) from `workflow.ts`: Priya, Hinglish, 3 steps + one end node, lead variables, extraction, webhook node (disabled). No project facts: agent defers price/availability to the manager. | No |

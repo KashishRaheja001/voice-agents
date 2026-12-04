@@ -8,6 +8,9 @@ import { agentNode, endCall, globalNode, startCall, trigger, webhook } from "@do
 
 const wf = new Workflow({ name: "real-estate-v1" });
 
+// In Dograh this node holds a trigger_path (the Agent Trigger ID saved in the web app's
+// Settings). It is not stored here. When saving this file to Dograh, copy the existing
+// trigger_path from get_workflow_code, or the trigger ID changes.
 const api_trigger = wf.addTyped(trigger({ name: "API Trigger", enabled: true }));
 
 const global_node = wf.addTyped(globalNode({
@@ -31,6 +34,11 @@ Never fabricate information. You may state ONLY the facts listed under PROJECT F
 
 ## PROJECT FACTS (from the company's own records, may be empty)
 {{project_facts}}
+
+## Keep the call short (calls are billed by time)
+End the call at once, with the End Call step, when: the caller is not interested, it is a wrong number, they ask not to be called, you hear a voicemail or answering machine, or the caller stays silent after you have prompted once.
+No filler: never start a reply with "Great", "Sure" or "Absolutely", and never repeat the caller's words back to them. A short "acha" or "theek hai" is fine. Answer, then ask the next question.
+Ask only what is still missing. Skip anything the call context already holds.
 
 ## Speech Handling
 If unclear: "Sorry, line thodi patchy hai, dobara bolenge?" Then re-ask in 4-5 words.
@@ -72,6 +80,7 @@ Earn permission to continue. The greeting has already been spoken, so do not gre
 3. If they are busy: ask "kab call karna theek rahega?", repeat the time back once, then choose "End Call".
 4. If wrong number, wrong person, not interested, or asks not to be called: choose "End Call".
 5. If hesitant, make ONE short attempt: one line on why you called, then ask "bas do minute, theek hai?". If still no, choose "End Call".
+6. If you hear a voicemail or answering machine, choose "End Call" at once. If the caller says nothing, say "Hello, aap sun pa rahe hain?" once. If there is still no reply, choose "End Call".
 
 ## Critical rules
 - Never choose "Move to Qualification" before they agree to talk.
@@ -166,6 +175,7 @@ Pick the closing that fits what happened:
 - Callback arranged or busy: confirm the time. Example: "Theek hai, hum kal shaam call karenge. Dhanyavaad!"
 - Not interested or do not call: "Koi baat nahi, aapke time ke liye dhanyavaad. Namaste!"
 - Wrong number: "Sorry for the disturbance. Namaste!"
+- Voicemail, answering machine or no reply from the caller: say nothing.
 
 After this, say nothing else. The call is over.`,
 }));
@@ -200,7 +210,7 @@ wf.edge(start_call, qualification, {
 });
 wf.edge(start_call, end_call, {
     label: "End Call",
-    condition: "Choose this for a wrong number, wrong person, busy (after a callback time is agreed), not interested, or do-not-call.",
+    condition: "Choose this for a wrong number, wrong person, busy (after a callback time is agreed), not interested, do-not-call, a voicemail or answering machine, or no reply after one prompt.",
 });
 wf.edge(qualification, site_visit, {
     label: "Move to Site Visit",

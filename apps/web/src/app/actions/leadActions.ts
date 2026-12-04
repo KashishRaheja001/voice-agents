@@ -42,8 +42,8 @@ export async function addLead(formData: FormData) {
     return { error: "Could not save the lead." };
   }
 
-  revalidatePath("/leads");
-  revalidatePath("/dashboard");
+  revalidatePath("/real-estate/leads");
+  revalidatePath("/real-estate/dashboard");
   return { success: true, lead: data };
 }
 
@@ -114,8 +114,8 @@ export async function importLeads(formData: FormData) {
     inserted = data?.length ?? 0;
   }
 
-  revalidatePath("/leads");
-  revalidatePath("/dashboard");
+  revalidatePath("/real-estate/leads");
+  revalidatePath("/real-estate/dashboard");
   return {
     success: true,
     inserted,
@@ -131,8 +131,8 @@ export async function setDoNotCall(id: string, value: boolean) {
   const { supabase } = await requireOrg();
   const { error } = await supabase.from("leads").update({ do_not_call: value }).eq("id", id);
   if (error) return { error: "Could not update the lead." };
-  revalidatePath(`/leads/${id}`);
-  revalidatePath("/leads");
+  revalidatePath(`/real-estate/leads/${id}`);
+  revalidatePath("/real-estate/leads");
   return { success: true };
 }
 
@@ -143,7 +143,7 @@ export async function deleteLead(id: string) {
   const { error } = await supabase.from("leads").delete().eq("id", id);
   if (error) return { error: "Could not delete the lead." };
 
-  revalidatePath("/leads");
-  revalidatePath("/dashboard");
+  revalidatePath("/real-estate/leads");
+  revalidatePath("/real-estate/dashboard");
   return { success: true };
 }

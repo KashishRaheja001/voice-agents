@@ -50,7 +50,7 @@ export async function saveSettings(_prev: SettingsState, formData: FormData): Pr
     return { error: "Could not save settings." };
   }
 
-  revalidatePath("/settings");
+  revalidatePath("/real-estate/settings");
   revalidatePath("/", "layout");
   return { saved: true };
 }

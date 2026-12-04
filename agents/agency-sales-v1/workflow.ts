@@ -180,7 +180,7 @@ const results_webhook = wf.addTyped(webhook({
     name: "Send results to app",
     enabled: false,
     http_method: "POST",
-    endpoint_url: "https://YOUR-APP-DOMAIN/api/webhook/dograh",
+    endpoint_url: "https://YOUR-APP-DOMAIN/real-estate/api/webhook/dograh",
     custom_headers: [{ key: "X-Webhook-Secret", value: "SET_SECRET_IN_DOGRAH_UI" }],
     payload_template: {
         run_id: "{{workflow_run_id}}",

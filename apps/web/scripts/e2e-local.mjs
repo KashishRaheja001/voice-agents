@@ -121,9 +121,9 @@ const api = (path, { method = "GET", cookie, json, headers = {} } = {}) =>
     body: json ? JSON.stringify(json) : undefined,
   });
 
-const callLead = (cookie, leadId) => api("/api/call", { method: "POST", cookie, json: { leadId } });
+const callLead = (cookie, leadId) => api("/real-estate/api/call", { method: "POST", cookie, json: { leadId } });
 const webhook = (payload, secret = SECRET) =>
-  api("/api/webhook/dograh", { method: "POST", json: payload, headers: secret ? { "x-webhook-secret": secret } : {} });
+  api("/real-estate/api/webhook/dograh", { method: "POST", json: payload, headers: secret ? { "x-webhook-secret": secret } : {} });
 const getLead = async (id) => (await admin.from("leads").select("*").eq("id", id).single()).data;
 const getCallByRun = async (run) => (await admin.from("calls").select("*").eq("dograh_run_id", String(run))).data;
 
@@ -152,7 +152,7 @@ const E = await addLead(o1.org.id, { name: "Limit Lata", phone: "+919876543214" 
 await addLead(o1.org.id, { name: "Due Dinesh", phone: "+919876543215", status: "No Answer", next_call_at: new Date(Date.now() - 3600_000).toISOString() });
 const INJ = await addLead(o1.org.id, { name: '=HYPERLINK("http://evil.test","x")', phone: "+919876543216" });
 
-await test("unauthenticated /api/call is rejected", async () => {
+await test("unauthenticated /real-estate/api/call is rejected", async () => {
   eq((await callLead(null, A.id)).status, 401, "status");
 });
 
@@ -277,7 +277,7 @@ await test("CSV export: billable rounding, amount, and formula-injection escapin
   await admin.from("calls").insert({
     org_id: o1.org.id, lead_id: INJ.id, dograh_run_id: "inj-1", call_status: "Completed", duration: 31, summary: "=1+1",
   });
-  const res = await api("/api/export/calls", { cookie: s1.cookie });
+  const res = await api("/real-estate/api/export/calls", { cookie: s1.cookie });
   eq(res.status, 200, "status");
   ok((res.headers.get("content-type") ?? "").startsWith("text/csv"), "content type");
   const text = await res.text();
@@ -289,18 +289,18 @@ await test("CSV export: billable rounding, amount, and formula-injection escapin
 });
 
 await test("pages render for a signed-in user (dashboard, leads, lead detail)", async () => {
-  const dash = await api("/dashboard", { cookie: s1.cookie });
+  const dash = await api("/real-estate/dashboard", { cookie: s1.cookie });
   eq(dash.status, 200, "dashboard status");
   const html = await dash.text();
   ok(html.includes("Billable minutes"), "usage card");
   ok(html.includes("Download calls as CSV"), "csv link");
   ok(html.includes("Due for a retry") && html.includes("Due Dinesh"), "retry list shows the overdue lead");
-  eq((await api("/leads", { cookie: s1.cookie })).status, 200, "leads status");
-  const detail = await api(`/leads/${A.id}`, { cookie: s1.cookie });
+  eq((await api("/real-estate/leads", { cookie: s1.cookie })).status, 200, "leads status");
+  const detail = await api(`/real-estate/leads/${A.id}`, { cookie: s1.cookie });
   eq(detail.status, 200, "detail status");
   const dh = await detail.text();
   ok(dh.includes("Call with AI") && dh.includes("Mark Do Not Call"), "lead action buttons");
-  eq((await api("/dashboard")).status, 307, "unauthenticated redirect");
+  eq((await api("/real-estate/dashboard")).status, 307, "unauthenticated redirect");
 });
 
 await test("Site Visits page lists booked visits with the slot; leads page has search and bulk controls", async () => {
@@ -309,13 +309,13 @@ await test("Site Visits page lists booked visits with the slot; leads page has s
   eq(res.status, 200, "call");
   const run = (await res.json()).runId;
   eq((await webhook({ run_id: run, lead_id: G.id, interest: "yes", visit_slot: "Sunday 11am", duration: "95" })).status, 200, "webhook");
-  const visits = await api("/visits", { cookie: s1.cookie });
+  const visits = await api("/real-estate/visits", { cookie: s1.cookie });
   eq(visits.status, 200, "visits status");
   const vh = await visits.text();
   ok(vh.includes("Visit Vandana") && vh.includes("Sunday 11am") && vh.includes("1.2 crore"), "visit card content");
   ok(vh.includes(`tel:${G.phone}`), "tap-to-call link");
   ok(!vh.includes("Opt Out Om"), "non-visit leads are not listed");
-  const leadsHtml = await (await api("/leads", { cookie: s1.cookie })).text();
+  const leadsHtml = await (await api("/real-estate/leads", { cookie: s1.cookie })).text();
   ok(leadsHtml.includes("Search by name or phone") && leadsHtml.includes("Filter by status"), "search and filter controls");
 });
 
@@ -348,9 +348,9 @@ await test("RLS: another workspace cannot read, update or call our leads", async
   const before = mockCalls.length;
   eq((await callLead(s2.cookie, A.id)).status, 404, "cross-tenant call");
   eq(mockCalls.length, before, "dograh calls made");
-  const csv = await (await api("/api/export/calls", { cookie: s2.cookie })).text();
+  const csv = await (await api("/real-estate/api/export/calls", { cookie: s2.cookie })).text();
   ok(!csv.includes("Rohan Mehta"), "csv leaks another tenant's data");
-  const otherVisits = await (await api("/visits", { cookie: s2.cookie })).text();
+  const otherVisits = await (await api("/real-estate/visits", { cookie: s2.cookie })).text();
   ok(!otherVisits.includes("Visit Vandana"), "site visits leak across workspaces");
 });
 

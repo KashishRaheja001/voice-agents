@@ -3,7 +3,7 @@ import { agentNode, endCall, globalNode, startCall, trigger, webhook } from "@do
 
 // real-estate-v1: Priya, Hinglish outbound lead qualification + site visit booking.
 // Source of truth for the structure. Prompts are tested against test-cases.md.
-// Per-call variables come from the web app (apps/web/src/app/api/call/route.ts):
+// Per-call variables come from the web app (apps/web/src/app/real-estate/api/call/route.ts):
 // lead_name, company_name, agent_name, budget, property_type, preferred_location, timeline.
 
 const wf = new Workflow({ name: "real-estate-v1" });
@@ -175,7 +175,7 @@ const results_webhook = wf.addTyped(webhook({
     name: "Send results to app",
     enabled: false,
     http_method: "POST",
-    endpoint_url: "https://YOUR-APP-DOMAIN/api/webhook/dograh",
+    endpoint_url: "https://YOUR-APP-DOMAIN/real-estate/api/webhook/dograh",
     custom_headers: [{ key: "X-Webhook-Secret", value: "SET_SECRET_IN_DOGRAH_UI" }],
     payload_template: {
         run_id: "{{workflow_run_id}}",

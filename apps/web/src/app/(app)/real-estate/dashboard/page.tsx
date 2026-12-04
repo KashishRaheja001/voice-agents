@@ -97,7 +97,7 @@ export default async function DashboardPage() {
         <h2 className="text-2xl font-serif text-on-surface tracking-tight">This month&apos;s usage</h2>
         <p className="text-on-surface-muted text-sm mt-1 mb-6">Billed per 30-second pulse, calendar month (IST).</p>
         <div className="mb-4">
-          <a href="/api/export/calls" className="text-sm font-semibold text-primary hover:underline">
+          <a href="/real-estate/api/export/calls" className="text-sm font-semibold text-primary hover:underline">
             Download calls as CSV
           </a>
         </div>
@@ -118,7 +118,7 @@ export default async function DashboardPage() {
           <ul className="divide-y divide-border/30">
             {dueLeads.map((l) => (
               <li key={l.id} className="py-3 flex justify-between items-center text-sm">
-                <Link href={`/leads/${l.id}`} className="font-semibold text-on-surface hover:text-primary">
+                <Link href={`/real-estate/leads/${l.id}`} className="font-semibold text-on-surface hover:text-primary">
                   {l.name}
                 </Link>
                 <span className="text-on-surface-muted">
@@ -159,7 +159,7 @@ export default async function DashboardPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
             {recentCalls.map((call: any) => (
-              <a href={`/leads/${call.leads?.id}`} key={call.id} className="block group">
+              <a href={`/real-estate/leads/${call.leads?.id}`} key={call.id} className="block group">
                 <div className="border border-border/30 rounded-xl p-5 hover:bg-tertiary/30 hover:border-primary/30 transition-all">
                   <div className="flex justify-between items-start mb-3">
                     <div>

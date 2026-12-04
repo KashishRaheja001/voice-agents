@@ -8,19 +8,19 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const { org } = await requireOrg();
   const labels = labelsFor(org.kind);
   const NAV = [
-    { href: "/dashboard", label: "Dashboard", className: "text-on-surface" },
-    { href: "/leads", label: "Leads", className: "text-on-surface" },
-    { href: "/leads/interested", label: "Hot Leads", className: "text-red-700 font-bold" },
-    { href: "/visits", label: labels.bookedNav, className: "text-on-surface" },
-    ...(labels.showProperties ? [{ href: "/properties", label: "Properties", className: "text-on-surface" }] : []),
-    { href: "/settings", label: "Settings", className: "text-on-surface" },
+    { href: "/real-estate/dashboard", label: "Dashboard", className: "text-on-surface" },
+    { href: "/real-estate/leads", label: "Leads", className: "text-on-surface" },
+    { href: "/real-estate/leads/interested", label: "Hot Leads", className: "text-red-700 font-bold" },
+    { href: "/real-estate/visits", label: labels.bookedNav, className: "text-on-surface" },
+    ...(labels.showProperties ? [{ href: "/real-estate/properties", label: "Properties", className: "text-on-surface" }] : []),
+    { href: "/real-estate/settings", label: "Settings", className: "text-on-surface" },
   ];
 
   return (
     <>
       <header className="border-b border-border/50 bg-surface/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
-          <Link href="/dashboard" className="font-serif text-2xl tracking-tighter text-on-surface shrink-0">
+          <Link href="/real-estate/dashboard" className="font-serif text-2xl tracking-tighter text-on-surface shrink-0">
             {BRAND.name}
           </Link>
           <nav className="hidden md:flex items-center gap-8 font-medium text-sm">

@@ -9,7 +9,7 @@ export type AuthState = { error?: string; message?: string } | undefined;
 // Only allow same-site relative paths after login.
 function safeNext(next: FormDataEntryValue | null) {
   const value = typeof next === "string" ? next : "";
-  return value.startsWith("/") && !value.startsWith("//") ? value : "/dashboard";
+  return value.startsWith("/") && !value.startsWith("//") ? value : "/real-estate/dashboard";
 }
 
 export async function login(_prev: AuthState, formData: FormData): Promise<AuthState> {
@@ -67,7 +67,7 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
   if (!data.session) {
     return { message: "Check your email to confirm your account, then log in." };
   }
-  redirect("/dashboard");
+  redirect("/real-estate/dashboard");
 }
 
 export async function logout() {

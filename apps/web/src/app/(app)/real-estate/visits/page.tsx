@@ -60,7 +60,7 @@ export default async function VisitsPage() {
             <div key={v.id} className="bg-surface border border-border/50 rounded-2xl p-6 shadow-sm">
               <div className="flex justify-between items-start gap-4">
                 <div>
-                  <Link href={`/leads/${v.id}`} className="text-lg font-semibold text-on-surface hover:text-primary">
+                  <Link href={`/real-estate/leads/${v.id}`} className="text-lg font-semibold text-on-surface hover:text-primary">
                     {v.name}
                   </Link>
                   <p className="text-sm mt-1">

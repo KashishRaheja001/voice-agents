@@ -32,7 +32,7 @@ export default async function LeadDetailsPage({ params }: { params: Promise<{ id
       <div className="py-12 text-center">
         <h1 className="text-2xl font-serif text-on-surface">Lead not found</h1>
         <p className="text-on-surface-muted mt-2">The lead you are looking for does not exist or has been deleted.</p>
-        <Link href="/leads" className="mt-6 inline-block bg-primary text-white px-6 py-2 rounded-full font-bold">Back to Leads</Link>
+        <Link href="/real-estate/leads" className="mt-6 inline-block bg-primary text-white px-6 py-2 rounded-full font-bold">Back to Leads</Link>
       </div>
     );
   }
@@ -47,7 +47,7 @@ export default async function LeadDetailsPage({ params }: { params: Promise<{ id
       {/* Header section with back button and main status */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          <Link href="/leads" className="text-sm font-semibold text-on-surface-muted hover:text-primary transition-colors mb-4 inline-block">&larr; Back to Leads</Link>
+          <Link href="/real-estate/leads" className="text-sm font-semibold text-on-surface-muted hover:text-primary transition-colors mb-4 inline-block">&larr; Back to Leads</Link>
           <h1 className="text-5xl font-serif text-on-surface tracking-tighter mb-2">{lead.name}</h1>
           <p className="text-on-surface-muted font-medium mb-5">{lead.phone} {lead.email && `• ${lead.email}`}</p>
           <LeadActions leadId={lead.id} doNotCall={lead.do_not_call} />

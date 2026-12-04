@@ -46,7 +46,7 @@ export default function LeadsTable({
   // Places one call. Returns the HTTP status so bulk runs can decide whether to go on.
   async function placeCall(leadId: string): Promise<{ ok: boolean; status: number; error?: string }> {
     try {
-      const res = await fetch("/api/call", {
+      const res = await fetch("/real-estate/api/call", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ leadId }),
@@ -309,7 +309,7 @@ export default function LeadsTable({
                         ) : lead.status === "New" ? "Call AI" : "Call again"}
                       </button>
                     ) : (
-                      <a href={`/leads/${lead.id}`} className="inline-block bg-primary text-white px-5 py-2 rounded-full text-sm font-bold tracking-wide shadow-sm hover:opacity-90 transition-opacity">
+                      <a href={`/real-estate/leads/${lead.id}`} className="inline-block bg-primary text-white px-5 py-2 rounded-full text-sm font-bold tracking-wide shadow-sm hover:opacity-90 transition-opacity">
                         View Results
                       </a>
                     )}

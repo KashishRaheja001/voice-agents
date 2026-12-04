@@ -14,7 +14,7 @@ export default function LeadActions({ leadId, doNotCall }: { leadId: string; doN
     setBusy("call");
     setMessage(null);
     try {
-      const res = await fetch("/api/call", {
+      const res = await fetch("/real-estate/api/call", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ leadId }),

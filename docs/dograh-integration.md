@@ -3,17 +3,26 @@
 The web app (`apps/web`) is the branded product. Dograh is the calling engine behind
 it. Customers never see Dograh.
 
+## Routes (changed 2026-12-04)
+
+Everything of the real estate product lives under `/real-estate/`: pages `/real-estate/dashboard`,
+`/real-estate/leads`, `/real-estate/visits`, `/real-estate/properties`, `/real-estate/settings`, and APIs
+`/real-estate/api/call`, `/real-estate/api/webhook/dograh`, `/real-estate/api/properties/search`,
+`/real-estate/api/export/calls`. Login and signup stay at `/login` and `/signup`; the public callback
+form stays at `/callback/<slug>` with `/api/callback` and `/api/cron/callbacks`. Update the webhook
+and tool URLs in Dograh to the new paths. The old paths no longer exist.
+
 ## Flow
 
-1. User clicks **Call AI** on a lead -> `POST /api/call` (signed-in users only).
+1. User clicks **Call AI** on a lead -> `POST /real-estate/api/call` (signed-in users only).
 2. The route calls Dograh `POST {DOGRAH_API_URL}/public/agent/{trigger_uuid}` with
    `phone_number` and `initial_context` (see below), using our `DOGRAH_API_KEY`.
 3. The lead is marked "Calling..." and a call row is stored with the Dograh run id.
 4. When the call ends, a Dograh **webhook node** POSTs to
-   `https://<app-domain>/api/webhook/dograh`. The route stores transcript, summary,
+   `https://<app-domain>/real-estate/api/webhook/dograh`. The route stores transcript, summary,
    recording and extracted fields, and updates the lead status.
 5. Optional: the agent calls the **property search tool**
-   (`POST /api/properties/search`) mid-call to quote only the customer's own projects.
+   (`POST /real-estate/api/properties/search`) mid-call to quote only the customer's own projects.
 
 ## Per-customer setup (the part you do in Dograh)
 
@@ -29,7 +38,7 @@ For each customer:
 4. Add extraction variables to the agent: `interest`, `budget`, `configuration`,
    `location`, `timeline`, `purpose`, `visit_slot`, `do_not_call`.
 5. Add a **webhook node**:
-   - URL: `https://<app-domain>/api/webhook/dograh`, method POST
+   - URL: `https://<app-domain>/real-estate/api/webhook/dograh`, method POST
    - Auth: custom header `X-Webhook-Secret: <DOGRAH_WEBHOOK_SECRET>`
    - Payload template:
 
@@ -52,7 +61,7 @@ For each customer:
 ```
 
 6. (Optional) Property search tool: HTTP tool pointing at
-   `https://<app-domain>/api/properties/search` with the same `X-Webhook-Secret`
+   `https://<app-domain>/real-estate/api/properties/search` with the same `X-Webhook-Secret`
    header and body `{ "org_id": "{{initial_context.org_id}}", "location": ..., "configuration": ... }`.
 
 ## Unverified, check before relying on it
@@ -76,7 +85,7 @@ For each customer:
 
 ## Launch hardening (added 2026-11-17)
 
-- **Calling hours:** `/api/call` refuses calls outside 9am to 9pm IST (env-tunable, see
+- **Calling hours:** `/real-estate/api/call` refuses calls outside 9am to 9pm IST (env-tunable, see
   `apps/web/.env.example`). The exact TRAI window for enquiry callbacks is unverified.
 - **Double-call guard:** a lead with a call "Calling..." younger than 15 min can't be
   called again. Older ones are treated as lost and can be retried. Two truly
@@ -95,7 +104,7 @@ For each customer:
   webhook stores `leads.next_call_at`, clamped to 9am to 9pm IST. The dashboard lists
   leads whose time has passed; a person still clicks Call. Optional: run
   `apps/web/supabase/003_retry_scheduling.sql`. Without it the webhook still works.
-- **Calls CSV:** `/api/export/calls` (link on the dashboard) gives date, lead, status,
+- **Calls CSV:** `/real-estate/api/export/calls` (link on the dashboard) gives date, lead, status,
   billable seconds and amount, for invoicing. Cells starting with = + - @ are escaped.
 - **Leads table:** search by name or phone, status filter, and "Call again" for No Answer
   and Follow Up leads. Select several callable leads and "Call selected" starts them one

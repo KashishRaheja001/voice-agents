@@ -32,7 +32,7 @@ export async function addProperty(formData: FormData) {
     return { error: "Could not save the property." };
   }
 
-  revalidatePath("/properties");
+  revalidatePath("/real-estate/properties");
   return { success: true, property: data };
 }
 
@@ -42,7 +42,7 @@ export async function deleteProperty(id: string) {
   const { error } = await supabase.from("properties").delete().eq("id", id);
   if (error) return { error: "Could not delete the property." };
 
-  revalidatePath("/properties");
+  revalidatePath("/real-estate/properties");
   return { success: true };
 }
 
@@ -66,7 +66,7 @@ export async function updateProperty(id: string, formData: FormData) {
     .eq("id", id);
 
   if (error) return { error: "Could not update the property." };
-  revalidatePath("/properties");
+  revalidatePath("/real-estate/properties");
   return { success: true };
 }
 

@@ -18,8 +18,11 @@ Stack: Next.js 16 (App Router), React 19, Tailwind 4, Supabase (Postgres + Auth)
   styled under `.cx` in `globals.css`); `/real-estate` is the EstateFlow product page
 - `src/components/marketing`: header, footer, sample call and sample dashboard for the home page
 - `src/app/(auth)`: login and signup (signup also creates the workspace)
-- `src/app/(app)`: dashboard, leads, properties, settings (login required)
-- `src/app/api`: `call` (start a call), `webhook/dograh` (call results), `properties/search` (agent tool)
+- `src/app/(app)/real-estate`: the EstateFlow product, all under `/real-estate/`: `dashboard`, `leads`, `visits`,
+  `properties`, `settings` (login required)
+- `src/app/real-estate/api`: `call` (start a call), `webhook/dograh` (call results), `properties/search`
+  (agent tool), `export/calls`
+- `src/app/api`: `callback` (public callback form) and `cron/callbacks` (daily job), both for agency workspaces
 - `src/proxy.ts`: session refresh and route protection (Next 16 "proxy", formerly middleware)
 - `src/lib/brand.ts`: `AGENCY` (121Labs Voice, the home page) and `BRAND` (EstateFlow, the product). Change here to rebrand
 

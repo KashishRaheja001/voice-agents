@@ -2,11 +2,11 @@
 // Dograh API. Never touches real Supabase, Dograh or phone numbers.
 //
 // Required env: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY, APP_URL
-// Optional env: MOCK_PORT (4010), DOGRAH_WEBHOOK_SECRET (localtest), DOGRAH_API_KEY (testkey)
+// Optional env: MOCK_PORT (4010), DOGRAH_WEBHOOK_SECRET (localtest-secret-for-e2e-only-0123456789), DOGRAH_API_KEY (testkey)
 //
 // The dev server must run with:
 //   DOGRAH_API_URL=http://localhost:4010/api/v1 DOGRAH_API_KEY=testkey
-//   DOGRAH_WEBHOOK_SECRET=localtest CALLING_HOURS_ENFORCED=false MAX_ATTEMPTS_PER_LEAD=2
+//   DOGRAH_WEBHOOK_SECRET=localtest-secret-for-e2e-only-0123456789 CALLING_HOURS_ENFORCED=false MAX_ATTEMPTS_PER_LEAD=2
 // Pass --hours-blocked when the dev server runs with CALLING_HOURS_START=5 CALLING_HOURS_END=5
 // to check the calling-hours guard instead.
 
@@ -20,7 +20,7 @@ const ANON = env("SUPABASE_ANON_KEY");
 const SERVICE = env("SUPABASE_SERVICE_KEY");
 const APP = env("APP_URL", "http://localhost:3100");
 const MOCK_PORT = Number(env("MOCK_PORT", "4010"));
-const SECRET = env("DOGRAH_WEBHOOK_SECRET", "localtest");
+const SECRET = env("DOGRAH_WEBHOOK_SECRET", "localtest-secret-for-e2e-only-0123456789");
 const API_KEY = env("DOGRAH_API_KEY", "testkey");
 const HOURS_MODE = process.argv.includes("--hours-blocked");
 if (!SUPABASE_URL || !ANON || !SERVICE) throw new Error("Set SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY");

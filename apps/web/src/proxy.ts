@@ -5,7 +5,17 @@ export async function proxy(request: NextRequest) {
   return updateSession(request);
 }
 
+// Only run on pages that need a session. Public marketing pages never touch Supabase,
+// so the site stays up even if the auth service or its env vars are misconfigured.
 export const config = {
-  // Skip static assets and API routes (API routes authenticate themselves).
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
+  matcher: [
+    "/dashboard/:path*",
+    "/leads/:path*",
+    "/properties/:path*",
+    "/settings/:path*",
+    "/visits/:path*",
+    "/admin/:path*",
+    "/login",
+    "/signup",
+  ],
 };

@@ -1,6 +1,9 @@
 "use server";
 
+import { after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getOrigin } from "@/lib/origin";
+import { notifyDemoRequest } from "@/lib/notify";
 import { normalizeIndianPhone } from "@/lib/phone";
 import { isEmail } from "@/lib/email";
 
@@ -47,5 +50,8 @@ export async function submitDemoRequest(_prev: DemoState, formData: FormData): P
     console.error("demo request insert failed", error);
     return { error: "Could not send your request. Please try again or email us." };
   }
+
+  const adminUrl = `${await getOrigin()}/admin/demos`;
+  after(() => notifyDemoRequest({ name, company, email, phone, monthly_leads, use_case, message, adminUrl }));
   return { done: true };
 }

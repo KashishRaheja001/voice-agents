@@ -65,7 +65,7 @@ function useCountUp(target: number, run: boolean) {
   return n;
 }
 
-function Stat({ label, value, prefix = "", ready }: { label: string; value: number; prefix?: string; ready: boolean }) {
+function Stat({ label, value, prefix = "", ready }: Readonly<{ label: string; value: number; prefix?: string; ready: boolean }>) {
   const n = useCountUp(value, ready);
   return (
     <div className="bg-neutral border border-border/50 rounded-xl p-4">
@@ -203,9 +203,10 @@ export default function DashboardDemo() {
               <div key={current.id} className="slide-in">
                 <p className="font-semibold text-lg">{current.name}</p>
                 <p className="text-xs text-on-surface-muted mb-4">{current.phone} · call length {current.duration}</p>
-                {current.status === "Calling..." ? (
+                {current.status === "Calling..." && (
                   <div className="py-6"><Waveform bars={24} className="h-12" /><p className="text-center text-sm mt-3 text-primary font-semibold">Priya is speaking with the lead…</p></div>
-                ) : current.transcript.length > 0 ? (
+                )}
+                {current.status !== "Calling..." && current.transcript.length > 0 && (
                   <>
                     <div className="bg-surface border border-border/50 rounded-xl px-4 py-3 mb-4 flex items-center gap-3">
                       <span className="size-8 rounded-full bg-primary text-white grid place-items-center text-xs" aria-hidden>▶</span>
@@ -213,8 +214,8 @@ export default function DashboardDemo() {
                       <span className="text-xs tabular-nums text-on-surface-muted">{current.duration}</span>
                     </div>
                     <div className="space-y-2 text-sm max-h-56 overflow-y-auto pr-1">
-                      {current.transcript.slice(0, shown).map((m, i) => (
-                        <p key={i} className="slide-in"><span className={`font-bold mr-2 ${m.who === "ai" ? "text-primary" : ""}`}>{m.who === "ai" ? "Priya (AI)" : "Lead"}</span><span className={m.who === "ai" ? "" : "text-on-surface-muted"}>{m.text}</span></p>
+                      {current.transcript.slice(0, shown).map((m) => (
+                        <p key={`${m.who}-${m.text}`} className="slide-in"><span className={`font-bold mr-2 ${m.who === "ai" ? "text-primary" : ""}`}>{m.who === "ai" ? "Priya (AI)" : "Lead"}</span><span className={m.who === "ai" ? "" : "text-on-surface-muted"}>{m.text}</span></p>
                       ))}
                     </div>
                     {Object.keys(current.fields).length > 0 && shown >= current.transcript.length && (
@@ -225,7 +226,8 @@ export default function DashboardDemo() {
                       </dl>
                     )}
                   </>
-                ) : (
+                )}
+                {current.status !== "Calling..." && current.transcript.length === 0 && (
                   <p className="text-sm text-on-surface-muted">No conversation yet. {current.note}.</p>
                 )}
               </div>
@@ -235,7 +237,7 @@ export default function DashboardDemo() {
       )}
 
       {toast && (
-        <div role="status" className="slide-in absolute bottom-4 right-4 bg-on-surface text-white text-sm px-4 py-3 rounded-xl shadow-lg">{toast}</div>
+        <output className="slide-in absolute bottom-4 right-4 bg-on-surface text-white text-sm px-4 py-3 rounded-xl shadow-lg">{toast}</output>
       )}
     </div>
   );

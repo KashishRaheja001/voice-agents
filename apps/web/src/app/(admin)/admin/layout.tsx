@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/admin";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
 
-export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { user } = await requireAdmin();
   return (
     <>

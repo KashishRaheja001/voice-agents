@@ -4,14 +4,18 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-const STATUSES = ["New", "Contacted", "Pilot", "Won", "Lost"];
+const STATUSES = new Set(["New", "Contacted", "Pilot", "Won", "Lost"]);
+const text = (fd: FormData, key: string) => {
+  const v = fd.get(key);
+  return typeof v === "string" ? v : "";
+};
 const UUID = /^[0-9a-f-]{36}$/i;
 
 export async function updateDemoStatus(formData: FormData) {
   await requireAdmin();
-  const id = String(formData.get("id") ?? "");
-  const status = String(formData.get("status") ?? "");
-  if (!UUID.test(id) || !STATUSES.includes(status)) return;
+  const id = text(formData, "id");
+  const status = text(formData, "status");
+  if (!UUID.test(id) || !STATUSES.has(status)) return;
   await createAdminClient().from("demo_requests").update({ status }).eq("id", id);
   revalidatePath("/admin/demos");
   revalidatePath("/admin");
@@ -20,8 +24,8 @@ export async function updateDemoStatus(formData: FormData) {
 // Empty value clears the override so the MONTHLY_MINUTES_LIMIT env default applies.
 export async function setOrgMinutesLimit(formData: FormData) {
   await requireAdmin();
-  const id = String(formData.get("id") ?? "");
-  const raw = String(formData.get("limit") ?? "").trim();
+  const id = text(formData, "id");
+  const raw = text(formData, "limit").trim();
   if (!UUID.test(id)) return;
   let value: number | null = null;
   if (raw !== "") {

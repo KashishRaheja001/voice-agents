@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ agent?: string }> }) {
+export default async function ContactPage({ searchParams }: Readonly<{ searchParams: Promise<{ agent?: string }> }>) {
   const { agent } = await searchParams;
   const interest = agent ? `Interested in: ${agent.slice(0, 80)}` : "";
   return (

@@ -52,7 +52,7 @@ export default async function OrgsPage() {
                   <form action={setOrgMinutesLimit} className="flex gap-2">
                     <input type="hidden" name="id" value={o.id} />
                     <input name="limit" type="number" min={0} defaultValue={o.monthly_minutes_limit ?? ""} placeholder="default" className="w-28 border border-border/50 rounded-lg px-2 py-1 bg-neutral" />
-                    <button className="bg-primary text-white rounded-lg px-3 py-1 font-semibold">Save</button>
+                    <button type="submit" className="bg-primary text-white rounded-lg px-3 py-1 font-semibold">Save</button>
                   </form>
                 </td>
               </tr>

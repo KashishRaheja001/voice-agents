@@ -45,7 +45,7 @@ export default async function DemosPage() {
                       <select name="status" defaultValue={r.status} className="border border-border/50 rounded-lg px-2 py-1 bg-neutral">
                         {STATUSES.map((s) => <option key={s}>{s}</option>)}
                       </select>
-                      <button className="bg-primary text-white rounded-lg px-3 py-1 font-semibold">Save</button>
+                      <button type="submit" className="bg-primary text-white rounded-lg px-3 py-1 font-semibold">Save</button>
                     </form>
                   </td>
                 </tr>

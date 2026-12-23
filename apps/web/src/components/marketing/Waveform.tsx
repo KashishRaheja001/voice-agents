@@ -1,5 +1,5 @@
 // Decorative animated voice waveform (CSS only).
-export default function Waveform({ bars = 32, className = "h-14" }: { bars?: number; className?: string }) {
+export default function Waveform({ bars = 32, className = "h-14" }: Readonly<{ bars?: number; className?: string }>) {
   return (
     <div aria-hidden className={`flex items-center justify-center gap-1 ${className}`}>
       {Array.from({ length: bars }, (_, i) => (

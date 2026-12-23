@@ -47,7 +47,6 @@ const SAMPLE = [
 
 export default function RealEstatePage() {
   return (
-    <>
 
       <div>
         <section className="max-w-6xl mx-auto px-6 pt-20 pb-24 text-center">
@@ -104,8 +103,8 @@ export default function RealEstatePage() {
             <h2 className="text-3xl sm:text-4xl font-serif tracking-tight text-center mb-3">What a call sounds like</h2>
             <p className="text-center text-sm text-on-surface-muted mb-10">Illustrative example, not a real customer call.</p>
             <div className="bg-neutral border border-border/50 rounded-2xl p-6 space-y-4 text-sm leading-relaxed">
-              {SAMPLE.map((m, i) => (
-                <p key={i} className={m.agent ? "" : "text-on-surface-muted"}>
+              {SAMPLE.map((m) => (
+                <p key={m.text} className={m.agent ? "" : "text-on-surface-muted"}>
                   <span className={`font-bold mr-2 ${m.agent ? "text-primary" : "text-on-surface"}`}>{m.agent ? "Priya (AI)" : "Lead"}</span>
                   {m.text}
                 </p>
@@ -130,6 +129,5 @@ export default function RealEstatePage() {
           </div>
         </section>
       </div>
-    </>
   );
 }

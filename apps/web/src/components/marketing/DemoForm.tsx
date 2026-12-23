@@ -6,15 +6,15 @@ import { submitDemoRequest } from "@/app/actions/demoActions";
 const inputClass =
   "w-full bg-neutral border border-border/50 rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors";
 
-export default function DemoForm({ defaultMessage = "" }: { defaultMessage?: string }) {
+export default function DemoForm({ defaultMessage = "" }: Readonly<{ defaultMessage?: string }>) {
   const [state, action, pending] = useActionState(submitDemoRequest, undefined);
 
   if (state?.done) {
     return (
-      <div role="status" className="bg-green-50 border border-green-200 text-green-900 rounded-2xl p-8 text-center">
+      <output className="block bg-green-50 border border-green-200 text-green-900 rounded-2xl p-8 text-center">
         <h3 className="font-serif text-2xl mb-2">Thank you!</h3>
         <p className="text-sm">We have your request and will reach out within one working day.</p>
-      </div>
+      </output>
     );
   }
 

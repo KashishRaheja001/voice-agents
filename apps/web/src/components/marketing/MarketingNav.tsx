@@ -12,7 +12,7 @@ const LINKS = [
   { href: "/pricing", label: "Pricing" },
 ];
 
-export default function MarketingNav({ name }: { name: string }) {
+export default function MarketingNav({ name }: Readonly<{ name: string }>) {
   const [open, setOpen] = useState(false);
   return (
     <header className="border-b border-border/50 bg-surface/80 backdrop-blur-md sticky top-0 z-50">

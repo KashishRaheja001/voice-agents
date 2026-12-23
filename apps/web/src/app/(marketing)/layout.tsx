@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import MarketingNav from "@/components/marketing/MarketingNav";
 
-export default function MarketingLayout({ children }: { children: React.ReactNode }) {
+export default function MarketingLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div className="flex flex-col min-h-screen">
       <MarketingNav name={BRAND.name} />

@@ -1,6 +1,6 @@
 "use client";
 
-export default function GlobalError({ reset }: { error: Error; reset: () => void }) {
+export default function GlobalError({ reset }: Readonly<{ reset: () => void }>) {
   return (
     <div className="flex-1 flex flex-col items-center justify-center gap-4 px-6 py-32 text-center">
       <h1 className="text-2xl font-semibold">Something went wrong</h1>

@@ -5,8 +5,15 @@ import { normalizeIndianPhone } from "@/lib/phone";
 
 export type DemoState = { error?: string; done?: boolean } | undefined;
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const clip = (v: FormDataEntryValue | null, max: number) => String(v ?? "").trim().slice(0, max);
+// Plain string checks instead of a regex, which avoids backtracking.
+function isEmail(value: string) {
+  if (value.length > 200 || /\s/.test(value)) return false;
+  const parts = value.split("@");
+  if (parts.length !== 2 || !parts[0]) return false;
+  const dot = parts[1].lastIndexOf(".");
+  return dot > 0 && parts[1].length - dot - 1 >= 2;
+}
+const clip = (v: FormDataEntryValue | null, max: number) => (typeof v === "string" ? v : "").trim().slice(0, max);
 
 export async function submitDemoRequest(_prev: DemoState, formData: FormData): Promise<DemoState> {
   // Honeypot: real users never fill this hidden field. Pretend success to bots.
@@ -21,7 +28,7 @@ export async function submitDemoRequest(_prev: DemoState, formData: FormData): P
   const message = clip(formData.get("message"), 1000);
 
   if (!name || !company) return { error: "Please enter your name and company." };
-  if (!EMAIL.test(email)) return { error: "Please enter a valid email address." };
+  if (!isEmail(email)) return { error: "Please enter a valid email address." };
   if (!phone) return { error: "Please enter a valid 10-digit Indian mobile number." };
 
   const admin = createAdminClient();

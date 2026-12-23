@@ -15,6 +15,7 @@ export const config = {
     "/settings/:path*",
     "/visits/:path*",
     "/admin/:path*",
+    "/reset-password",
     "/login",
     "/signup",
   ],

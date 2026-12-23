@@ -13,17 +13,20 @@ export default function AuthForm({
   fields,
   submitLabel,
   next,
-}: {
+  hidden,
+}: Readonly<{
   action: (prev: AuthState, formData: FormData) => Promise<AuthState>;
   fields: Field[];
   submitLabel: string;
   next?: string;
-}) {
+  hidden?: Record<string, string>;
+}>) {
   const [state, formAction, pending] = useActionState(action, undefined);
 
   return (
     <form action={formAction} className="space-y-5">
       {next && <input type="hidden" name="next" value={next} />}
+      {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       {fields.map((f) => (
         <div key={f.name}>
           <label htmlFor={f.name} className="block text-sm font-semibold text-on-surface mb-2">

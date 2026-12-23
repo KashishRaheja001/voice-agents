@@ -1,8 +1,9 @@
 import { requireOrg } from "@/lib/auth";
 import SettingsForm from "./SettingsForm";
+import TeamSection from "./TeamSection";
 
 export default async function SettingsPage() {
-  const { org, role } = await requireOrg();
+  const { org, role, user } = await requireOrg();
 
   return (
     <div className="space-y-12 py-8 max-w-3xl mx-auto">
@@ -22,6 +23,8 @@ export default async function SettingsPage() {
           dograh_trigger_uuid: org.dograh_trigger_uuid ?? "",
         }}
       />
+
+      <TeamSection orgId={org.id} isOwner={role === "owner"} currentUserId={user.id} />
     </div>
   );
 }

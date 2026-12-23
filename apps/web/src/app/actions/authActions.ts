@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getOrigin } from "@/lib/origin";
+import { consumeInvite, getValidInvite } from "@/lib/invites";
 
 export type AuthState = { error?: string; message?: string } | undefined;
 
@@ -35,7 +36,12 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
 
-  if (!company || !email || !password) return { error: "All fields are required." };
+  const inviteToken = String(formData.get("invite") ?? "");
+  const invite = inviteToken ? await getValidInvite(inviteToken) : null;
+  if (inviteToken && !invite) return { error: "This invite link is invalid or has expired." };
+  if (invite && email.toLowerCase() !== invite.email) return { error: "Use the email address the invite was sent to." };
+
+  if ((!invite && !company) || !email || !password) return { error: "All fields are required." };
   if (password.length < 8) return { error: "Password must be at least 8 characters." };
 
   const supabase = await createClient();
@@ -51,6 +57,13 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
   // Supabase returns a user with no identities when the email is already registered.
   if (user.identities && user.identities.length === 0) {
     return { error: "An account with this email already exists. Log in instead." };
+  }
+
+  // Invited users join the inviter's workspace instead of creating their own.
+  if (invite) {
+    if (!(await consumeInvite(invite, user.id))) return { error: "Could not join the workspace. Contact support." };
+    if (!data.session) return { message: "Check your email to confirm your account, then log in." };
+    redirect("/dashboard");
   }
 
   // Create the workspace and owner membership with the service role.

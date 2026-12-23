@@ -2,17 +2,10 @@
 
 import { createAdminClient } from "@/lib/supabase/admin";
 import { normalizeIndianPhone } from "@/lib/phone";
+import { isEmail } from "@/lib/email";
 
 export type DemoState = { error?: string; done?: boolean } | undefined;
 
-// Plain string checks instead of a regex, which avoids backtracking.
-function isEmail(value: string) {
-  if (value.length > 200 || /\s/.test(value)) return false;
-  const parts = value.split("@");
-  if (parts.length !== 2 || !parts[0]) return false;
-  const dot = parts[1].lastIndexOf(".");
-  return dot > 0 && parts[1].length - dot - 1 >= 2;
-}
 const clip = (v: FormDataEntryValue | null, max: number) => (typeof v === "string" ? v : "").trim().slice(0, max);
 
 export async function submitDemoRequest(_prev: DemoState, formData: FormData): Promise<DemoState> {

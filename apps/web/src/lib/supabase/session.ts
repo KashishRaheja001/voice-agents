@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED_PREFIXES = ["/dashboard", "/leads", "/properties", "/settings"];
+const PROTECTED_PREFIXES = ["/dashboard", "/leads", "/properties", "/settings", "/visits", "/admin"];
 const AUTH_PAGES = ["/login", "/signup"];
 
 // Refreshes the Supabase session cookie and gates protected routes.

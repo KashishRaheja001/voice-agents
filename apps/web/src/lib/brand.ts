@@ -1,6 +1,6 @@
 // Single place for product branding. Change these to rebrand the whole app.
 export const BRAND = {
   name: "EstateFlow",
-  tagline: "AI calling agents that qualify your real estate leads in Hinglish",
+  tagline: "Custom voice AI agents that talk to your customers in Hindi, Hinglish and English",
   supportEmail: "tech@calxmap.in",
 } as const;

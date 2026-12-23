@@ -22,6 +22,7 @@ export async function requireAdmin() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=/admin");
-  if (!isAdminEmail(user.email)) notFound();
+  // Require a confirmed email so nobody can claim an admin address by signing up with it.
+  if (!isAdminEmail(user.email) || !user.email_confirmed_at) notFound();
   return { user };
 }

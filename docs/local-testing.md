@@ -31,7 +31,7 @@ From `apps/web`, with the local Supabase values:
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 \
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<anon key> SUPABASE_SECRET_KEY=<service role key> \
 DOGRAH_API_URL=http://localhost:4010/api/v1 DOGRAH_API_KEY=testkey \
-DOGRAH_WEBHOOK_SECRET=localtest CALLING_HOURS_ENFORCED=false MAX_ATTEMPTS_PER_LEAD=2 \
+DOGRAH_WEBHOOK_SECRET=localtest-secret-for-e2e-only-0123456789 CALLING_HOURS_ENFORCED=false MAX_ATTEMPTS_PER_LEAD=2 \
 npx next dev -p 3100
 ```
 

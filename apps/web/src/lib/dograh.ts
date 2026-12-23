@@ -4,11 +4,14 @@ import { timingSafeEqual } from "node:crypto";
 // Dograh REST API base. Hosted default; set DOGRAH_API_URL for self-hosted.
 export const DOGRAH_API_URL = (process.env.DOGRAH_API_URL || "https://api.dograh.com/api/v1").replace(/\/$/, "");
 
+const MIN_SECRET_LENGTH = 32;
+
 // Constant-time check of the shared secret Dograh sends with webhooks/tool calls.
 export function hasValidWebhookSecret(request: Request) {
   const expected = process.env.DOGRAH_WEBHOOK_SECRET;
   const provided = request.headers.get("x-webhook-secret");
-  if (!expected || !provided) return false;
+  // Fail closed: refuse to authenticate with a missing or weak secret (generate one with `openssl rand -hex 32`).
+  if (!expected || expected.length < MIN_SECRET_LENGTH || !provided) return false;
   const a = Buffer.from(expected);
   const b = Buffer.from(provided);
   return a.length === b.length && timingSafeEqual(a, b);

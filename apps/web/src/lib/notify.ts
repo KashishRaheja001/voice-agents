@@ -41,7 +41,8 @@ export async function notifyDemoRequest(r: DemoAlert) {
     ["Calls per month", r.monthly_leads || "-"],
     ["Message", r.message || "-"],
   ];
-  const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nOpen in admin: ${r.adminUrl}`;
+  const lines = rows.map(([k, v]) => `${k}: ${v}`);
+  const text = `${lines.join("\n")}\n\nOpen in admin: ${r.adminUrl}`;
   const html =
     `<table cellpadding="6" style="font-family:sans-serif;font-size:14px">` +
     rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${escapeHtml(v)}</td></tr>`).join("") +
